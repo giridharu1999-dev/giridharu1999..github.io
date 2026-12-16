@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giridhar Uppu portfolio</title>
+<meta name="claude:search" content="Portfolio of Giridhar Uppu, an AI/ML engineer working on audio and speech models. It lists experience, projects, skills, education and contact email, with an illustrative spectrogram slider comparing noisy and cleaned audio.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Plan: one column; a spectrogram is the signature; labelled rows below */
+:root{--bg:#07080f;--card:#11131f;--ink:#f4f5ff;--mute:#a4a9c4;--line:#2a2e47;--acc:#c6ff3d;--acc2:#8b7bff;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+main{max-width:880px;margin:auto;padding:0 20px 64px}h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15;margin:0;text-wrap:balance}
+a{color:var(--acc)}:focus-visible{outline:2px solid var(--acc);outline-offset:3px}p{max-width:65ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+nav{display:flex;flex-wrap:wrap;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}nav a{text-decoration:none;font-weight:500}
+header{padding:64px 0 36px}h1{font-size:clamp(3.2rem,13vw,7rem);font-weight:800;letter-spacing:-.04em;line-height:.95}
+.role{font-size:1.25rem;font-weight:600;color:var(--acc);margin:10px 0 0}
+.btn{display:inline-block;font:600 1rem "IBM Plex Sans",sans-serif;padding:10px 18px;border-radius:6px;border:1.5px solid var(--acc);background:var(--acc);color:var(--bg);text-decoration:none;cursor:pointer}
+.btn.alt{background:none;color:var(--acc)}.row{display:flex;flex-wrap:wrap;gap:12px}
+</style>
+<nav aria-label="Sections"><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+<header>
+<h1>Giridhar Uppu</h1>
+<p class="role">AI Engineer · LLM agents, model training and inference</p>
+<p>I build AI systems that hold up in practice: LLM agents, training and evaluation pipelines, and fast inference. My background is in audio and speech models, and I test changes carefully before calling them better.</p>
+<div class="row"><a class="btn" href="#projects">See projects</a><a class="btn alt" href="#contact">Get in touch</a></div>
+</header>
+<style>
+figure{margin:0 0 24px}canvas{display:block;width:100%;height:190px;border-radius:8px;background:#0b0f1f}
+input[type=range]{width:100%;accent-color:var(--acc)}figcaption{color:var(--mute);font-size:.88rem}
+</style>
+<figure>
+<canvas id="spec" width="840" height="190" role="img" aria-label="Illustrative spectrogram: noisy on the right of the divider, cleaned on the left"></canvas>
+<input id="split" type="range" min="0" max="100" value="50" aria-label="Move the divider between cleaned and noisy">
+<figcaption>Speech enhancement, illustrated: cleaned on the left, noisy on the right. Drag to compare. This is a synthetic drawing, not model output.</figcaption>
+</figure>
+<style>
+section{padding-top:48px}h2{font-size:2.4rem;margin-bottom:18px;padding-top:16px;border-top:4px solid var(--acc2)}h3{font-size:1.2rem}
+.job{border-top:1px solid var(--line);padding:20px 0}.when{color:var(--mute);margin:4px 0 8px}
+ul{padding-left:20px;margin:8px 0}li{margin-bottom:8px;max-width:70ch}
+</style>
+<section id="experience">
+<h2>Experience</h2>
+<div class="job"><h3>AI/ML Engineer, Sony</h3><p class="when">Aug 2025 – Present</p>
+<ul>
+<li><b>LLM agents:</b> built a tool-calling agent that monitors jobs and recovers from errors, reducing failed runs.</li>
+<li><b>ML infrastructure:</b> built automated pipelines for training and evaluation that shortened experiment turnaround, and scaled training across multiple GPUs.</li>
+<li><b>Inference:</b> reduced GPU latency and raised throughput through profiling and optimization.</li>
+<li><b>Model quality:</b> improved audio models through fine-tuning, data cleaning and error analysis.</li>
+<li><b>Multimodal and vision:</b> built document and image extraction with automated validation, and improved classification and detection models.</li>
+</ul></div>
+<div class="job"><h3>AI/ML Engineer, Sony</h3><p class="when">May 2023 – Aug 2023</p>
+<ul><li>Built a Python forecasting prototype, evaluated it against a baseline on held-out data, and presented results, limitations and next steps to the engineering team.</li></ul></div>
+<div class="job"><h3>Data Scientist, Garmin</h3><p class="when">Mar 2021 – Jul 2022</p>
+<ul><li>Built and tuned Python and SQL models and pipelines that improved wearable-sensor model accuracy on held-out data.</li>
+<li>Standardized sensor-data preparation, which reduced prep time and made model comparisons consistent.</li></ul></div>
+</section>
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:8px;padding:20px}
+.stack{color:var(--mute);font-size:.88rem;margin-bottom:0}
+</style>
+<section id="projects">
+<h2>Projects</h2>
+<div class="cards">
+<article class="card"><h3>Audio Experiment Runner</h3><p>An LLM-driven tool that launches model training runs, tracks them and summarizes outcomes, so sweep configurations are easy to compare.</p><p class="stack">Python · PyTorch · Weights &amp; Biases</p></article>
+<article class="card"><h3>GPU experiment orchestration</h3><p>Slurm job submission with repeatable training and evaluation workflows. Standardized run records make results easier to reproduce and review.</p><p class="stack">Python · PyTorch · Slurm · Docker · Linux · Weights &amp; Biases</p></article>
+<article class="card"><h3>Containerized inference service</h3><p>A trained model served behind a Python API on Kubernetes, with health checks to validate deployment readiness.</p><p class="stack">Python · Docker · Kubernetes</p></article>
+</div>
+</section>
+<style>
+dl{display:grid;grid-template-columns:200px 1fr;gap:14px 20px;margin:0}dt{font-weight:600}dd{margin:0}
+@media (max-width:560px){dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:14px}}
+</style>
+<section id="skills">
+<h2>Skills</h2>
+<dl>
+<dt>LLMs and agents</dt><dd>Tool-calling agents, vision-language models, output validation</dd>
+<dt>Serving and inference</dt><dd>Python APIs, Docker, Kubernetes, TensorRT, mixed precision, profiling</dd>
+<dt>Audio and speech</dt><dd>Speech enhancement, TTS and voice cloning, ASR, PESQ, STOI, SI-SDR, spectrograms, mel features, benchmarking</dd>
+<dt>Training and evaluation</dt><dd>PyTorch, TensorFlow/Keras, multi-GPU training, fine-tuning, loss design, dataset filtering, mixed precision, sweeps, error analysis</dd>
+<dt>Infrastructure</dt><dd>Slurm, Docker, Kubernetes, Linux, Weights &amp; Biases, TensorRT, AWS, Git, CI/CD</dd>
+<dt>Also</dt><dd>Python, C/C++, SQL, scikit-learn, XGBoost, computer vision</dd>
+</dl>
+</section>
+<section id="education">
+<h2>Education and certifications</h2>
+<h3>M.S. Data Science</h3><p class="when">Wichita State University · December 2024</p>
+<ul><li>Generative AI with LLMs, DeepLearning.AI</li><li>Azure Data Fundamentals, Microsoft</li><li>Power BI Data Analyst Associate, Microsoft</li><li>SQL for Data Analysis, Coursera</li></ul>
+</section>
+<section id="contact">
+<h2>Contact</h2>
+<p><a href="mailto:giridharu1999@gmail.com">giridharu1999@gmail.com</a></p>
+<button class="btn" id="copy" type="button">Copy email</button>
+</section>
+</main>
+<script>
+const c=document.getElementById('spec'),g=c.getContext('2d'),s=document.getElementById('split');
+let seed=7;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const cells=[];
+for(let x=0;x<140;x++){const env=Math.max(0,Math.sin(x/7)+.35*Math.sin(x/2.3));
+for(let y=0;y<38;y++){const h=Math.pow(Math.max(0,Math.cos((y+2*Math.sin(x/11))*1.15)),6)*(1-y/48)*env;
+cells.push([x,y,Math.min(1,h),r()*.55])}}
+function draw(){const cut=c.width*s.value/100;g.clearRect(0,0,c.width,c.height);
+for(const [x,y,v,n] of cells){const px=x*6,a=px<cut?v:Math.min(1,v*.8+n);
+g.fillStyle=`hsl(${245-a*205} 85% ${8+a*60}%)`;g.fillRect(px,c.height-(y+1)*5,6,5)}
+g.fillStyle='#fff';g.fillRect(cut-1,0,2,c.height)}
+s.addEventListener('input',draw);draw();
+const b=document.getElementById('copy');
+b.addEventListener('click',()=>{navigator.clipboard.writeText('giridharu1999@gmail.com').then(()=>b.textContent='Copied').catch(()=>b.textContent='Select the address above to copy')});
+</script>
+</body>
+</html>
